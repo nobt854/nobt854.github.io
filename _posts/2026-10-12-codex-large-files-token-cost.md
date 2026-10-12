@@ -6,7 +6,7 @@ categories: blog
 tags: [Codex, 调研, Token, 日志分析]
 author: nobt854
 ---
-
+ 
 把一个几百 MB、甚至几个 GB 的日志文件交给 Codex，是否意味着全部内容都会转换成 token？对于通过本地工具处理文件的场景，答案是：**不一定，关键取决于哪些内容实际进入模型上下文。**
 
 ---
