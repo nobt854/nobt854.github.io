@@ -75,6 +75,18 @@ Rules:
 - Keep the response concise and direct.
 - Do not add excessive sectioning or ornamental structure.
 
+### Reading Notes
+
+Use for biography, book, or long-video summaries with personal takeaways.
+
+Rules:
+
+- Preserve the user's core viewpoint as written.
+- Facts may be moderately expanded with public sources; add a reference list with links at the end.
+- Include a visual companion, preferably SVG.
+- Include a takeaways section connecting to study, work, or life.
+- Keep moderate length; avoid filler phrasing and empty summaries.
+
 ## Formatting Rules
 
 - Use native Markdown tables, not ASCII-art tables.
