@@ -16,6 +16,8 @@ When the user provides raw material that looks like blog content, do not generat
 2. After the user confirms, confirm the blog type if it was not explicitly provided.
 3. Only generate or modify a blog post after both confirmations are complete.
 
+Short-post fast track: when the user sends a piece of text with an explicit intent such as “发短文” or “直接发”, treat both confirmations as given (type = Short) and publish directly. If the intent is unclear, follow the normal flow and ask.
+
 Hard rules:
 
 - Do not decide on your own that a blog post should be created.
@@ -86,6 +88,36 @@ Rules:
 - Include a visual companion, preferably SVG.
 - Include a takeaways section connecting to study, work, or life.
 - Keep moderate length; avoid filler phrasing and empty summaries.
+
+### Short
+
+Use for a short paragraph, a few bullet points, or casual thoughts that do not need a full article.
+
+Rules:
+
+- Publish the user's text as-is; only necessary grammar and punctuation cleanup is allowed.
+- No visual companion, no AI commentary, no forced emoji headings, tables, or separators.
+- Keep the user's original lists and paragraphing.
+- The title is optional: use a one-line summary or omit it.
+
+Suggested front matter:
+
+```md
+---
+layout: short
+title: "一句话概括（可选）"
+date: YYYY-MM-DD
+categories: blog
+tags: [标签1, 标签2]
+author: nobt854
+---
+```
+
+Publishing notes:
+
+- File name follows `YYYY-MM-DD-slug.md` under `_posts/`.
+- Short posts appear in the homepage feed and the timeline page (`/timeline/`); detail URLs follow the same rule as long posts.
+- Short posts are excluded from `feed.xml`.
 
 ## Formatting Rules
 

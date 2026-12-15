@@ -1,0 +1,81 @@
+---
+layout: page
+title: 时间线
+subtitle: 只看短文
+header-style: text
+---
+
+<style type="text/css">
+    /* 时间线（短文流）样式 */
+    .timeline-item {
+        padding: 18px 0;
+    }
+    .timeline-item .short-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+    .short-badge {
+        display: inline-block;
+        font-size: 12px;
+        color: #0085a1;
+        border: 1px solid #0085a1;
+        border-radius: 10px;
+        padding: 0 9px;
+        line-height: 18px;
+        flex-shrink: 0;
+    }
+    .short-date {
+        font-family: 'Lora', 'Times New Roman', serif;
+        font-style: italic;
+        font-size: 14px;
+        color: #cccccc;
+    }
+    .timeline-item .short-content {
+        font-size: 15px;
+        color: #404040;
+        line-height: 1.7;
+    }
+    .timeline-item .short-content p {
+        margin: 10px 0;
+    }
+    .timeline-item .short-content ul {
+        margin: 10px 0 10px 20px;
+        padding-left: 0;
+    }
+    .timeline-item .short-content li {
+        margin: 6px 0;
+    }
+    .timeline-item .short-more {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 13px;
+        color: #0085a1;
+    }
+    .timeline-empty {
+        color: #a3a3a3;
+        font-style: italic;
+        padding: 30px 0;
+    }
+</style>
+
+<div class="timeline-container">
+    {% assign short_posts = site.posts | where: "layout", "short" %}
+    {% if short_posts.size == 0 %}
+    <p class="timeline-empty">还没有短文，快去发第一条吧。</p>
+    {% endif %}
+    {% for post in short_posts %}
+    <div class="timeline-item">
+        <div class="short-meta">
+            <span class="short-badge">短文</span>
+            <span class="short-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+        </div>
+        <div class="short-content">
+            {{ post.content }}
+        </div>
+        <a class="short-more" href="{{ post.url | prepend: site.baseurl }}">查看详情 →</a>
+    </div>
+    <hr>
+    {% endfor %}
+</div>

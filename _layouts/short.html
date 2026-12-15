@@ -1,0 +1,87 @@
+---
+layout: default
+---
+
+<style type="text/css">
+    /* 短文详情页样式 */
+    .short-post-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 0 6px;
+    }
+    .short-badge {
+        display: inline-block;
+        font-size: 12px;
+        color: #0085a1;
+        border: 1px solid #0085a1;
+        border-radius: 10px;
+        padding: 0 9px;
+        line-height: 18px;
+        flex-shrink: 0;
+    }
+    .short-post-date {
+        font-family: 'Lora', 'Times New Roman', serif;
+        font-style: italic;
+        font-size: 15px;
+        color: #cccccc;
+    }
+    .short-post-title {
+        font-size: 22px;
+        font-weight: 400;
+        color: #7a7a7a;
+        margin: 0 0 10px;
+    }
+</style>
+
+<!-- Short Post Header -->
+<header class="intro-header style-text">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <div class="short-post-meta">
+                        <span class="short-badge">短文</span>
+                        <span class="short-post-date">{{ page.date | date: "%Y-%m-%d" }}</span>
+                    </div>
+                    {% if page.title %}
+                    <h1 class="short-post-title">{{ page.title }}</h1>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Short Post Content -->
+<article>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                post-container">
+                {{ content }}
+
+                <hr style="visibility: hidden;">
+                <ul class="pager">
+                    {% if page.previous.url %}
+                    <li class="previous">
+                        <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title}}">
+                        Previous<br>
+                        <span>{{page.previous.title}}</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if page.next.url %}
+                    <li class="next">
+                        <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title}}">
+                        Next<br>
+                        <span>{{page.next.title}}</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</article>
