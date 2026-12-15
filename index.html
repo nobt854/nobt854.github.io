@@ -38,30 +38,79 @@ description: "保持正道，学好技能，努力工作，升职加薪，等待
         font-size: 14px;
         color: #cccccc;
     }
+    .post-preview .short-permalink {
+        margin-left: auto;
+        font-size: 12px;
+        color: #0085a1;
+        text-decoration: none;
+    }
+    .post-preview .short-permalink:hover {
+        text-decoration: underline;
+    }
     .post-preview .short-body {
         font-size: 15px;
         color: #404040;
         line-height: 1.7;
     }
-    .post-preview a:hover .short-body {
+    .post-preview .short-body p {
+        margin: 8px 0;
+    }
+    .post-preview .short-body ul,
+    .post-preview .short-body ol {
+        margin: 8px 0 8px 20px;
+        padding-left: 0;
+    }
+    .post-preview .short-body li {
+        margin: 4px 0;
+    }
+    /* 超长短文折叠 */
+    .post-preview .short-fold {
+        max-height: 300px;
+        overflow: hidden;
+    }
+    .post-preview .short-fold.is-folded {
+        position: relative;
+    }
+    .post-preview .short-fold.is-folded::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 70px;
+        background: linear-gradient(rgba(250,251,252,0), #fafbfc);
+        pointer-events: none;
+    }
+    .post-preview .short-card.expanded .short-fold {
+        max-height: none;
+    }
+    .post-preview .short-card.expanded .short-fold.is-folded::after {
+        display: none;
+    }
+    .post-preview .short-toggle {
+        background: none;
+        border: none;
         color: #0085a1;
+        padding: 4px 0 0;
+        font-size: 13px;
+        cursor: pointer;
     }
 </style>
 
 {% for post in paginator.posts %}
 {% if post.layout == 'short' %}
 <div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <div class="short-card">
-            <div class="short-meta">
-                <span class="short-badge">短文</span>
-                <span class="short-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-            </div>
-            <div class="short-body">
-                {{ post.content | strip_html | truncate:140 }}
-            </div>
+    <div class="short-card">
+        <div class="short-meta">
+            <span class="short-badge">短文</span>
+            <span class="short-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+            <a class="short-permalink" href="{{ post.url | prepend: site.baseurl }}">详情 →</a>
         </div>
-    </a>
+        <div class="short-body short-fold">
+            {{ post.content }}
+        </div>
+        <button type="button" class="short-toggle" hidden>展开全文 ▾</button>
+    </div>
 </div>
 <hr>
 {% else %}
@@ -106,3 +155,24 @@ description: "保持正道，学好技能，努力工作，升职加薪，等待
     {% endif %}
 </ul>
 {% endif %}
+
+<script>
+    // 超长短文折叠：内容超过卡片最大高度时显示「展开全文」
+    (function () {
+        document.querySelectorAll('.short-card').forEach(function (card) {
+            var body = card.querySelector('.short-fold');
+            var toggle = card.querySelector('.short-toggle');
+            if (!body || !toggle) return;
+            if (body.scrollHeight > body.clientHeight + 4) {
+                body.classList.add('is-folded');
+                toggle.hidden = false;
+                toggle.addEventListener('click', function () {
+                    body.classList.remove('is-folded');
+                    body.style.maxHeight = 'none';
+                    card.classList.add('expanded');
+                    toggle.hidden = true;
+                });
+            }
+        });
+    })();
+</script>
