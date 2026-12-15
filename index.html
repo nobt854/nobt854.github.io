@@ -7,11 +7,27 @@ description: "保持正道，学好技能，努力工作，升职加薪，等待
     /* 首页短文卡片样式 */
     .post-preview .short-card {
         display: block;
+        position: relative;
         border-left: 3px solid #0085a1;
         background: #fafbfc;
         border-radius: 0 4px 4px 0;
         padding: 12px 16px;
         transition: background .2s;
+        cursor: pointer;
+    }
+    /* 整卡可点：透明覆盖层承接点击，正文内链接仍可单独点击 */
+    .post-preview .short-cover-link {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+    }
+    .post-preview .short-card .short-toggle,
+    .post-preview .short-body a {
+        position: relative;
+        z-index: 2;
     }
     .post-preview .short-card:hover {
         background: #f0f6f7;
@@ -37,15 +53,6 @@ description: "保持正道，学好技能，努力工作，升职加薪，等待
         font-style: italic;
         font-size: 14px;
         color: #cccccc;
-    }
-    .post-preview .short-permalink {
-        margin-left: auto;
-        font-size: 12px;
-        color: #0085a1;
-        text-decoration: none;
-    }
-    .post-preview .short-permalink:hover {
-        text-decoration: underline;
     }
     .post-preview .short-body {
         font-size: 15px;
@@ -101,10 +108,10 @@ description: "保持正道，学好技能，努力工作，升职加薪，等待
 {% if post.layout == 'short' %}
 <div class="post-preview">
     <div class="short-card">
+        <a class="short-cover-link" href="{{ post.url | prepend: site.baseurl }}" aria-label="查看短文详情"></a>
         <div class="short-meta">
             <span class="short-badge">短文</span>
             <span class="short-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-            <a class="short-permalink" href="{{ post.url | prepend: site.baseurl }}">详情 →</a>
         </div>
         <div class="short-body short-fold">
             {{ post.content }}
