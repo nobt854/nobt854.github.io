@@ -69,6 +69,17 @@ layout: default
         padding: 1px 9px;
         text-decoration: none;
     }
+    /* 短文详情页配图：仅详情页显示，首页与时间线不渲染 */
+    .short-figure {
+        margin: 28px 0 8px;
+        text-align: center;
+    }
+    .short-figure img {
+        max-width: min(100%, 460px);
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
     @media only screen and (min-width: 768px) {
         header.intro-header.short-header .short-heading {
             padding: 80px 0 44px;
@@ -114,6 +125,12 @@ layout: default
                 col-md-10 col-md-offset-1
                 post-container">
                 {{ content }}
+
+                {% if page.image %}
+                <figure class="short-figure">
+                    <img src="{{ page.image | prepend: site.baseurl | replace: '//', '/' }}" alt="{{ page.image_alt | default: '短文配图' }}" loading="lazy">
+                </figure>
+                {% endif %}
 
                 <hr style="visibility: hidden;">
                 <ul class="pager">

@@ -118,6 +118,7 @@ Publishing notes:
 - File name follows `YYYY-MM-DD-slug.md` under `_posts/`.
 - Short posts appear in the homepage feed and the timeline page (`/timeline/`); detail URLs follow the same rule as long posts.
 - Short posts are excluded from `feed.xml`.
+- Optional image: set `image: /img/blog/<post-slug>/<file>` in front matter (image files under `img/blog/<post-slug>/`). It renders below the content on the detail page only; the homepage feed and timeline never show it.
 
 ## Formatting Rules
 
