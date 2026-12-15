@@ -42,7 +42,7 @@ Suggested front matter:
 ---
 layout: post
 title: "标题"
-date: YYYY-MM-DD
+date: YYYY-MM-DD HH:MM:SS +0800
 categories: blog
 tags: [技术, 标签2]
 author: nobt854
@@ -106,7 +106,7 @@ Suggested front matter:
 ---
 layout: short
 title: "一句话概括（可选）"
-date: YYYY-MM-DD
+date: YYYY-MM-DD HH:MM:SS +0800
 categories: blog
 tags: [标签1, 标签2]
 author: nobt854

@@ -111,7 +111,7 @@ description: "保持正道，学好技能，努力工作，升职加薪，等待
         <a class="short-cover-link" href="{{ post.url | prepend: site.baseurl }}" aria-label="查看短文详情"></a>
         <div class="short-meta">
             <span class="short-badge">短文</span>
-            <span class="short-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+            <span class="short-date">{% assign post_time = post.date | date: "%H:%M:%S" %}{{ post.date | date: "%Y-%m-%d" }}{% if post_time != "00:00:00" %} {{ post_time }}{% endif %}</span>
         </div>
         <div class="short-body short-fold">
             {{ post.content }}
@@ -140,7 +140,7 @@ description: "保持正道，学好技能，努力工作，升职加薪，等待
         </div>
     </a>
     <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
+        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {% assign post_time = post.date | date: "%H:%M:%S" %}{{ post.date | date: "%B %-d, %Y" }}{% if post_time != "00:00:00" %} {{ post_time }}{% endif %}
     </p>
 </div>
 <hr>

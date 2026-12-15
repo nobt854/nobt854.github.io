@@ -184,7 +184,7 @@
 ---
 layout: post
 title: "标题"
-date: YYYY-MM-DD
+date: YYYY-MM-DD HH:MM:SS +0800
 categories: blog
 tags: [技术，标签 2]
 author: nobt854
@@ -230,7 +230,7 @@ author: nobt854
 ---
 layout: post
 title: "标题"
-date: YYYY-MM-DD
+date: YYYY-MM-DD HH:MM:SS +0800
 categories: blog
 tags: [观点，标签 2]
 author: nobt854
@@ -284,7 +284,7 @@ author: nobt854
 ---
 layout: post
 title: "标题"
-date: YYYY-MM-DD
+date: YYYY-MM-DD HH:MM:SS +0800
 categories: blog
 tags: [分析，调研，标签 2]
 author: nobt854
@@ -325,7 +325,7 @@ author: nobt854
 ---
 layout: short
 title: "一句话概括（可选）"
-date: YYYY-MM-DD
+date: YYYY-MM-DD HH:MM:SS +0800
 categories: blog
 tags: [标签 1，标签 2]
 author: nobt854
