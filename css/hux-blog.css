@@ -1126,17 +1126,31 @@ samp {
 }
 .post-preview > a {
   color: #404040;
+  transition: color .2s ease;
 }
 .post-preview > a:hover,
 .post-preview > a:focus {
   text-decoration: none;
   color: #0085a1;
 }
+.post-preview > a:active,
+.post-preview > a:active > .post-title {
+  color: #00687d;
+}
 .post-preview > a > .post-title {
   font-size: 21px;
   line-height: 1.3;
   margin-top: 30px;
   margin-bottom: 8px;
+  display: inline-block;
+  background: linear-gradient(#0085a1, #0085a1) no-repeat left bottom;
+  background-size: 0% 2px;
+  transition: color .2s ease, background-size .3s ease;
+  padding-bottom: 3px;
+}
+.post-preview > a:hover > .post-title,
+.post-preview > a:focus > .post-title {
+  background-size: 100% 2px;
 }
 .post-preview > a > .post-subtitle {
   font-size: 15px;
