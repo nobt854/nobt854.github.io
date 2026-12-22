@@ -338,7 +338,7 @@ author: nobt854
 - 文件名沿用 `YYYY-MM-DD-英文短横线标题.md`，放入 `_posts/`
 - 短文自动进入首页信息流和时间线页（`/timeline/`），详情页地址与长文同规则
 - 短文不进入 RSS 订阅源
-- 可选配图：front matter 写 `image: /img/blog/<slug>/<文件名>`（图片放 `img/blog/<slug>/`），仅在详情页正文下方显示；首页与时间线不显示配图
+- 可选配图：front matter 写 `image: /img/blog/<slug>/<文件名>`（图片放 `img/blog/<slug>/`），多张图用 `images:` 列表，仅在详情页正文下方显示；首页与时间线不显示配图
 
 ---
 
