@@ -33,6 +33,11 @@ description: "保持正道，学好技能，努力工作，升职加薪，等待
         position: relative;
         z-index: 2;
     }
+    /* 鼠标点击不显示焦点黑框；键盘 Tab 导航时仍保留焦点样式 */
+    .post-preview .short-cover-link:focus:not(:focus-visible),
+    .post-preview .short-card .short-toggle:focus:not(:focus-visible) {
+        outline: none;
+    }
     .post-preview .short-card:hover {
         background: #fff;
         box-shadow: 0 3px 14px rgba(0, 133, 161, .13);
